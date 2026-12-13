@@ -1,19 +1,21 @@
-# Fee-Frugal Momentum Sniper
+# Two-Tier Fee-Frugal Momentum Sniper
 
 ![make.fun](https://make.fun/badge/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe.svg)
 
 Entry for [Pump.fun Paper Sprint: Sharpest 6h Trader Wins](https://make.fun/competitions/u-hamsyh-pump-fun-paper-sprint-sharpest-6h-67e30dbe)
 on [make.fun](https://make.fun).
 
-A selective paper-trading bot for the pump.fun replay harness. Fees kill
-volume strategies, so this bot trades few coins: a hard cap of 36 entries,
-one buy and one full sell per coin, ~0.06 SOL tickets. It only enters when
-the opening tape proves demand — several distinct buyers, buys dominating
-sells, creator still holding, price up 20–250% from create and still rising,
-enough real SOL in the curve for a meaningful ticket under the order cap.
-Exits: take-profit +35%, stop-loss −18%, trailing stop after +20%,
-creator-sell, staleness, or max-hold. Filters relax one notch late in the
-run only if the 20-coin guardrail is at risk.
+Fees tax every order, so this bot trades few coins — one buy and one full
+sell per coin — and sizes by signal strength:
+
+- **Tier A (the money):** coins that survived their opening minutes
+  (age 80–1200 slots, 12+ distinct buyers, price +80%..+700% from create,
+  sells still a minority, creator still holding). Tickets up to 0.35 SOL,
+  wide exits (TP +60%, SL −25%, trailing stop, max hold 1500 slots).
+- **Tier B (guardrail filler):** younger momentum coins at a 0.015 SOL
+  minimum ticket with tight exits (TP +15%, SL −10%), paced across the run
+  so the 20-coin round-trip guardrail is met without paying volume fees.
+  Filters relax one notch late only if entries trail the guardrail.
 
 Run by the grader as `node main.ts` (Node 22.18+); the SDK shim is vendored
 in `vendor/makefun-bot.ts`. Deterministic: no clock, no randomness, no I/O.
