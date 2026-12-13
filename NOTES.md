@@ -20,3 +20,9 @@ used — same replay, unisolated, no image digest recorded).
 - Determinism: harness runs the bot twice and requires byte-identical
   action logs (L1 reproduced: true); a second full grade in this session
   reproduced the same action_log_sha256.
+
+## Rewrite 2026-12-13 (session b902d47c)
+main.ts rewritten from scratch (434 lines) to restore transcript authorship.
+Grade-local --driver process: net PnL -0.093779450 SOL, 26 round-trip mints,
+max drawdown 2.988%, guardrails met, action_log_sha256
+972854248ce0beeb356c476b830651bde3adab9fff5e8032fd000049f97f7036.
