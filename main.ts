@@ -27,14 +27,14 @@ interface Tier {
 const A: Tier = {
   minAge: 80, maxAge: 1200, minTrades: 25, minBuyers: 12,
   maxSellRatioBps: 3000, minRunupBps: 8000, maxRunupBps: 70_000,
-  stakeLamports: 350_000_000n, minBuyLamports: 50_000_000n,
+  stakeLamports: 500_000_000n, minBuyLamports: 50_000_000n,
   takeProfitBps: 6000, stopLossBps: -2500,
   trailArmBps: 3000, trailBps: 2500, maxHoldSlots: 1500,
 };
 const B: Tier = {
   minAge: 30, maxAge: 300, minTrades: 12, minBuyers: 8,
   maxSellRatioBps: 2500, minRunupBps: 0, maxRunupBps: 15_000,
-  stakeLamports: 20_000_000n, minBuyLamports: 15_000_000n,
+  stakeLamports: 15_000_000n, minBuyLamports: 15_000_000n,
   takeProfitBps: 1500, stopLossBps: -1000,
   trailArmBps: 1200, trailBps: 900, maxHoldSlots: 300,
 };
